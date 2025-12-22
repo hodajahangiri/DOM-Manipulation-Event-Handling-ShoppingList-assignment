@@ -1,0 +1,20 @@
+.container {
+    margin: 20px auto;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+h1{
+    border-bottom: 2px solid #ddd;
+    padding:10px
+}
+.btn-danger-big{
+    margin-top: 20px;
+}
+.de-active{
+    background-color: #fad99c;
+    border: 1px solid #000 !important;
+    margin: 0;
+    padding: 10px;
+}

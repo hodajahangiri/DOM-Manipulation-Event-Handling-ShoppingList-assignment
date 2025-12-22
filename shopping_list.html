@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping_list</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="shopping_list.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">Shopping List</h1>
+        <form id="shopping_list_form" class="row g-3">
+            <div class="col">
+                <input type="text" class="form-control" id="item-input" placeholder="Enter Your Item">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-success" id="add-btn">Add Item to cart</button>
+            </div>
+        </form>
+        <div class="container">
+            <ul id="shopping-list" class="list-group list-group-flush">
+            </ul>
+        </div>
+        <div id="stats" class="container text-center">
+            <div class="row align-items-start">
+                <div class="col">
+                    Total Count: <span id="total-count">0</span>
+                </div>
+                <div class="col">
+                    Purchased Items: <span id="completed-count">0</span>
+                </div>
+                <div class="col">
+                    Remaining Items: <span id="remaining-count">0</span>
+                </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-danger-big" id="clear-completed">Clear Purchased Items </button>
+        </div>
+    </div>
+</body>
+</html>

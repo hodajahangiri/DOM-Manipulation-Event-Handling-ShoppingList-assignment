@@ -1,0 +1,123 @@
+const addItemForm = document.getElementById("shopping_list_form");
+const itemInput = document.getElementById("item-input");
+const shoppingList = document.getElementById("shopping-list");
+const totalItems = document.getElementById("total-count");
+const completedItems = document.getElementById("completed-count");
+const remainingItems = document.getElementById("remaining-count");
+
+// get data from local storage
+let cart = JSON.parse(localStorage.getItem('cart'));
+console.log(cart);
+
+window.addEventListener('load', () => {
+    if (cart != null){
+        for(let item of cart){
+            console.log(item);
+            
+        };
+    }else{
+        cart = [];
+        console.log(cart);
+    }
+});
+
+addItemForm.addEventListener('submit', (event)=>{
+    event.preventDefault();
+    const itemInputValue = itemInput.value;
+    console.log("Form submitted by value: ",itemInput.value)
+    // check the item input is empty?
+    if (itemInput.value == ""){
+        alert("You should enter an item.");
+    }else{
+        // Create object
+        const itemObject = {
+            itemName: itemInput.value,
+            isCompleted: false
+        }
+        cart.push(itemObject);
+        // Add Item to local Storage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        console.log(cart);
+        // Update Item Stats
+        totalItems.textContent = parseInt(totalItems.textContent) + 1;
+        remainingItems.textContent = parseInt(remainingItems.textContent) + 1;
+        // Create Elements to Add to shopping list
+        const li = document.createElement('li');
+        li.classList.add('list-group-item','border');
+        // Create div for all items sections(text, delete btn and purchase btn)
+        const containerDiv = document.createElement('div');
+        containerDiv.classList.add('row','g-3');
+        // create div for Item name
+        const itemNameDiv = document.createElement('div');
+        itemNameDiv.className = 'col';
+        // create span for item name
+        const textSpan = document.createElement('span');
+        textSpan.textContent = itemInput.value
+        // create div for purchase button
+        const purchaseBtnDiv = document.createElement('div');
+        purchaseBtnDiv.className = 'col-auto';
+        // Create purchase button for each item
+        const purchaseBtn = document.createElement('button');
+        purchaseBtn.textContent = "Purchase";
+        purchaseBtn.classList.add('btn','btn-primary');
+        purchaseBtn.setAttribute('type', 'button');
+        purchaseBtn.addEventListener('click', function(event){
+            // Update itemObject and update local storage
+            const index = cart.findIndex(item => item.itemName === itemInputValue);
+            cart[index].isCompleted = true;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            itemObject.isCompleted = true;
+            // Update Item Stats
+            remainingItems.textContent = parseInt(remainingItems.textContent) - 1;
+            completedItems.textContent = parseInt(completedItems.textContent) + 1;
+            // Change the button style 
+            event.target.textContent = "Purchased";
+            purchaseBtn.classList.replace('btn-primary', 'btn-success');
+            // Change the background of li
+            li.classList.add('de-active');
+            purchaseBtn.disabled = true;
+        });
+
+        // create div for delete button
+        const deleteBtnDiv = document.createElement('div');
+        deleteBtnDiv.className = 'col-auto';
+
+        // Create delete button for each item
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.classList.add('btn','btn-danger');
+        deleteBtn.addEventListener('click', function(event){
+            // Update Item Stats
+            totalItems.textContent = parseInt(totalItems.textContent) - 1;
+            if (purchaseBtn.disabled == true){
+                completedItems.textContent = parseInt(completedItems.textContent) - 1;
+            }else{
+                remainingItems.textContent = parseInt(remainingItems.textContent) - 1;
+            };
+            // delete from cart and update local storage
+            const index = cart.findIndex(item => item.itemName === itemInputValue);
+            console.log(index);
+            cart.splice(index,1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            // delete the li item
+            li.remove();
+        });
+        // create grandchildren layer
+        itemNameDiv.appendChild(textSpan);
+        purchaseBtnDiv.appendChild(purchaseBtn);
+        deleteBtnDiv.appendChild(deleteBtn);
+        // create children layer
+        containerDiv.appendChild(itemNameDiv);
+        containerDiv.appendChild(purchaseBtnDiv);
+        containerDiv.appendChild(deleteBtnDiv);
+        // create parent layer
+        li.appendChild(containerDiv);
+
+        shoppingList.appendChild(li);
+
+        // Clean the form
+        itemInput.value = '';
+
+    };
+});
+
