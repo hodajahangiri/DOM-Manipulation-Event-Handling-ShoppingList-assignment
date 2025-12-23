@@ -5,7 +5,7 @@ const totalItems = document.getElementById("total-count");
 const completedItems = document.getElementById("completed-count");
 const remainingItems = document.getElementById("remaining-count");
 const deleteCompletedItemsBtn = document.getElementById("clear-completed");
-console.log(deleteCompletedItemsBtn);
+
 // get data from local storage
 let cart = JSON.parse(localStorage.getItem('cart'));
 
@@ -17,6 +17,7 @@ window.addEventListener('load', () => {
             if(item.isCompleted == true){
                 completedCounter++;
             };
+            // Call create elements function to create functions
             createElements(item.itemName,item.isCompleted);
         };
         totalItems.textContent = totalCounter;
@@ -34,7 +35,7 @@ addItemForm.addEventListener('submit', (event)=>{
     if (itemInput.value == ""){
         alert("You should enter an item.");
     }else if(cart.find(item => item.itemName === itemInput.value)){
-        alert("This Item is already exist in your list. Try another item to add.");
+        alert(`${itemInput.value} is already exist in your list. Try another item to add.`);
         itemInput.value = ""
     }else{
         // Create object
@@ -49,11 +50,11 @@ addItemForm.addEventListener('submit', (event)=>{
         totalItems.textContent = parseInt(totalItems.textContent) + 1;
         remainingItems.textContent = parseInt(remainingItems.textContent) + 1;
 
-        createElements(itemInput.value);
+        // Call create elements function to create functions
+        createElements(itemInput.value,false);
         
         // Clean the form
         itemInput.value = '';
-
     };
 });
 
@@ -95,68 +96,66 @@ shoppingList.addEventListener('click', (event)=>{
 
 function createElements(itemName,isCompleted){
     // Create Elements to Add to shopping list
-        const li = document.createElement('li');
-        li.classList.add('list-group-item','border');
-        // Create div for all items sections(text, delete btn and purchase btn)
-        const containerDiv = document.createElement('div');
-        containerDiv.classList.add('row','g-3');
-        // create div for Item name
-        const itemNameDiv = document.createElement('div');
-        itemNameDiv.className = 'col';
-        // create span for item name
-        const textSpan = document.createElement('span');
-        textSpan.textContent = itemName
-        // create div for purchase button
-        const purchaseBtnDiv = document.createElement('div');
-        purchaseBtnDiv.className = 'col-auto';
-        // Create purchase button for each item
-        const purchaseBtn = document.createElement('button');
-        purchaseBtn.textContent = "Purchase";
-        purchaseBtn.classList.add('btn','btn-primary');
-        purchaseBtn.setAttribute('type', 'button');
-        purchaseBtn.id = "purchase-button";
+    const li = document.createElement('li');
+    li.classList.add('list-group-item','border');
+    // Create div for all items sections(text, delete btn and purchase btn)
+    const containerDiv = document.createElement('div');
+    containerDiv.classList.add('row','g-3');
+    // create div for Item name
+    const itemNameDiv = document.createElement('div');
+    itemNameDiv.className = 'col';
+    // create span for item name
+    const textSpan = document.createElement('span');
+    textSpan.textContent = itemName
+    // create div for purchase button
+    const purchaseBtnDiv = document.createElement('div');
+    purchaseBtnDiv.className = 'col-auto';
+    // Create purchase button for each item
+    const purchaseBtn = document.createElement('button');
+    purchaseBtn.textContent = "Purchase";
+    purchaseBtn.classList.add('btn','btn-primary');
+    purchaseBtn.setAttribute('type', 'button');
+    purchaseBtn.id = "purchase-button";
 
-        // create div for delete button
-        const deleteBtnDiv = document.createElement('div');
-        deleteBtnDiv.className = 'col-auto';
+    // create div for delete button
+    const deleteBtnDiv = document.createElement('div');
+    deleteBtnDiv.className = 'col-auto';
 
-        // Create delete button for each item
-        const deleteBtn = document.createElement('button');
-        deleteBtn.textContent = 'Delete';
-        deleteBtn.classList.add('btn','btn-danger');
-        deleteBtn.id = "delete-button"
+    // Create delete button for each item
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.classList.add('btn','btn-danger');
+    deleteBtn.id = "delete-button"
 
-        // Check item is purchased or not and add the style
-        if(isCompleted === true){
-            purchaseBtn.disabled = true;
-            purchaseBtn.textContent = "Purchased";
-            purchaseBtn.classList.replace('btn-primary', 'btn-success');
-            // Change the background of li
-            li.classList.add('de-active');
-        };
+    // Check item is purchased or not and add the style
+    if(isCompleted === true){
+        purchaseBtn.disabled = true;
+        purchaseBtn.textContent = "Purchased";
+        purchaseBtn.classList.replace('btn-primary', 'btn-success');
+        // Change the background of li
+        li.classList.add('de-active');
+    };
 
-        // create grandchildren layer
-        itemNameDiv.appendChild(textSpan);
-        purchaseBtnDiv.appendChild(purchaseBtn);
-        deleteBtnDiv.appendChild(deleteBtn);
+    // create grandchildren layer
+    itemNameDiv.appendChild(textSpan);
+    purchaseBtnDiv.appendChild(purchaseBtn);
+    deleteBtnDiv.appendChild(deleteBtn);
 
-        // create children layer
-        containerDiv.appendChild(itemNameDiv);
-        containerDiv.appendChild(purchaseBtnDiv);
-        containerDiv.appendChild(deleteBtnDiv);
+    // create children layer
+    containerDiv.appendChild(itemNameDiv);
+    containerDiv.appendChild(purchaseBtnDiv);
+    containerDiv.appendChild(deleteBtnDiv);
 
-        // create parent layer
-        li.appendChild(containerDiv);
+    // create parent layer
+    li.appendChild(containerDiv);
 
-        shoppingList.appendChild(li);
-}
+    shoppingList.appendChild(li);
+};
 
 deleteCompletedItemsBtn.addEventListener('click', () => {
-    for (let i=0 ; i < cart.length ; i++){
-        if(cart[i].isCompleted === true){
-            cart.splice(i,1);
-        };
-    };
+    // Filter out items that are present in the itemsToDelete list
+    cart = cart.filter(item => item.isCompleted === false);
     localStorage.setItem('cart', JSON.stringify(cart));
+    // reload the page to update the shopping list 
     location.reload();
 });
